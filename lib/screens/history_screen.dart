@@ -10,7 +10,7 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Completed Todos'),
+        title: const Text('Task Statistics'),
         backgroundColor: Colors.green[600],
         foregroundColor: Colors.white,
         actions: [
@@ -69,16 +69,19 @@ class HistoryScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 color: Colors.green[50],
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    Icon(Icons.check_circle, color: Colors.green[600]),
-                    const SizedBox(width: 8),
-                    Text(
-                      '${todoProvider.completedTodos.length} completed todos',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.green[700],
-                      ),
+                    _buildStatCard(
+                      'Total Completed',
+                      '${todoProvider.completedTodos.length}',
+                      Colors.green,
+                      Icons.check_circle,
+                    ),
+                    _buildStatCard(
+                      'Completion Rate',
+                      '${((todoProvider.completedTodos.length / (todoProvider.totalTodos + todoProvider.completedTodos.length)) * 100).round()}%',
+                      Colors.blue,
+                      Icons.trending_up,
                     ),
                   ],
                 ),
@@ -99,6 +102,45 @@ class HistoryScreen extends StatelessWidget {
             ],
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildStatCard(String label, String value, Color color, IconData icon) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.2),
+            spreadRadius: 1,
+            blurRadius: 3,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Icon(icon, color: color, size: 20),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.grey[600],
+            ),
+          ),
+        ],
       ),
     );
   }
